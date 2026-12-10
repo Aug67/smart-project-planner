@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Delprojekter</title>
+</head>
+
+
+
+
+<body>
+
+
+<h1>Delprojekter</h1>
+
+
+
+<form th:action="@{/projects/{id}/subprojects(id=${projectId})}" method="post">
+
+    <input type="text" name="name" placeholder="Delprojektnavn" required>
+
+    <button type="submit">Opret et delprojekt</button>
+
+</form>
+
+
+
+<ul>
+    <li th:each="subproject : ${subprojects}"
+        th:text="${subproject.name}">
+
+    </li>
+</ul>
+
+
+
+<a href="/">Tilbage til projektoversigt</a>
+
+</body>
+
+
+
+
+
+
+
+
+</html>
