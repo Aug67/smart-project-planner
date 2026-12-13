@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="da">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Opgaver og delopgaver</title>
+</head>
+
+
+
+
+<body>
+
+<h1>Opgaver (inkl. delopgaver)</h1>
+
+
+<form th:action="@{/projects/{pid}/subprojects/{sid}/tasks(pid=${projectId},sid=${subprojectId})}" method="post">
+
+    <input type="text" name="name" placeholder="Opgavenavn" required>
+
+    <button type="submit">Opret en opgave</button>
+
+</form>
+
+
+
+
+<ul>
+    <li th:each="task : ${tasks}">
+
+        <span th:text="${task.name}"></span>
+
+
+        <form th:action="@{/projects/{pid}/subprojects/{sid}/tasks/{tid}/subtasks(pid=${projectId},sid=${subprojectId},tid=${task.id})}" method="post">
+
+            <input type="text" name="name" placeholder="Delopgaven" required>
+
+            <button type="submit">Opret en delopgave</button>
+
+        </form>
+
+
+
+
+        <ul>
+            <li th:each="subtask : ${subtasks[task.id]}"
+                th:text="${subtask.name}">
+
+            </li>
+        </ul>
+
+
+    </li>
+</ul>
+
+
+<a th:href="@{/projects/{pid}(pid=${projectId})}">
+    Tilbage til delprojekterne
+</a>
+
+
+</body>
+
+
+
+</html>

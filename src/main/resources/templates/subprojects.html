@@ -27,8 +27,12 @@
 
 
 <ul>
-    <li th:each="subproject : ${subprojects}"
-        th:text="${subproject.name}">
+    <li th:each="subproject : ${subprojects}">
+
+        <a th:href="@{/projects/{pid}/subprojects/{sid}(pid=${projectId},sid=${subproject.id})}"
+           th:text="${subproject.name}">
+
+        </a>
 
     </li>
 </ul>
